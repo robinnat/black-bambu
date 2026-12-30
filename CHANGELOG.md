@@ -4,7 +4,7 @@ What changes in the app, version by version. 1.0.0 is the first public version; 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.0.1] - 2026-12-29
+## [1.0.1] - 2026-12-30
 
 ### Added
 

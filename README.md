@@ -23,7 +23,7 @@ Independent app, not made or endorsed by Bambu Lab, and not affiliated with it.
 the documentation and tested with invented reports. If you own one, [tell us what you see](../../issues/new/choose): it is the most useful thing you can do for this project.
 
 ## Install it
-**Ready to use**: the app signed and checked by Apple, which finds its own updates, is a one-time purchase on [black-bambu.sygen.io](https://black-bambu.sygen.io). It is the same app, and it pays for the
+**Ready to use**: the app signed and checked by Apple, which finds its own updates, is a one-time purchase on [blackbambu.sygen.io](https://blackbambu.sygen.io). It is the same app, and it pays for the
 work. It needs a Mac with Apple silicon and macOS 14 or later.
 
 **Or build it yourself**, for free. You need a Mac with macOS 14 or later, Xcode (made with 27.3, older ones were not tried) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
