@@ -97,12 +97,21 @@ final class SavedDataTests: XCTestCase {
         XCTAssertEqual(query[kSecAttrService] as? String, AppIdentity.identifier + ".code-acces")
     }
 
+    /// The same for the licence, which came with version 1.0.1. Losing it would ask for the key again.
+    func testLicence() throws {
+        let query = KeychainLicenseStore.entry.query
+        XCTAssertEqual(Set(query.keys), [kSecClass, kSecAttrService, kSecAttrAccount])
+        XCTAssertEqual([query[kSecAttrService] as? String, query[kSecAttrAccount] as? String], [AppIdentity.identifier + ".licence", "licence"])
+        XCTAssertEqual(try json(JSONEncoder().encode(StoredLicense(key: "K", license: "L"))), ["cle": "K", "licence": "L"] as NSDictionary)
+    }
+
     /// The names of the files, folders, settings and alerts, written here a second time on purpose.
     func testFrozenNames() {
         XCTAssertEqual([SavedNames.folder, SavedNames.history, SavedNames.spools, SavedNames.images, SavedNames.lock], ["Bobine", "historique.json", "bobines.json", "images", "ouverte.verrou"])
         XCTAssertEqual([SavedNames.unreadable, SavedNames.beforeTheCount, SavedNames.beforePlaces, SavedNames.beforeNotes], ["illisible.json", "avant-2.1.json", "avant-2.2.json", "avant-0.5.2.json"])
         XCTAssertEqual([SavedNames.printers, SavedNames.selected, SavedNames.kiloPrice, SavedNames.certificates, SavedNames.notifications], ["imprimantes", "choisie", "prixAuKilo", "certificats", "notifications"])
         XCTAssertEqual([SavedNames.pauseAlert, SavedNames.shortageAlert, SavedNames.accessCode], ["pause", "manque", ".code-acces"])
+        XCTAssertEqual([SavedNames.license, SavedNames.licenseAccount], [".licence", "licence"])
         XCTAssertEqual([SavedNames.state(p1s), SavedNames.lastRequest(a1mini)], ["etat-d3c84ae726b953e4.json", "pushall.2d26c911f09dc430"])
     }
 

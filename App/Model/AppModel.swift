@@ -10,6 +10,8 @@ final class AppModel {
     /// The secondary pages, on top of each other. None: the main page.
     enum Page: Hashable {
         case filament, history, summary, settings, add
+        /// The licence, in the app sold on the website only.
+        case license
         /// "My spools", and the question when the app does not know which one is in place, or got it wrong.
         /// Everywhere here, `at` says which AMS slot or which spool holder we speak of. Nil: the machine has only one spool.
         case spools, spoolQuestion(SpoolQuestion, at: SpoolPlace? = nil)
@@ -71,6 +73,13 @@ final class AppModel {
     /// Nil: this version does not know about updates, and the app does not mention them.
     var updates: Updates?
 
+    /// Nil: this version asks for no licence key. To set before the first connection.
+    var licensing: Licensing? { didSet { licensing?.onChange = { [weak self] in self?.licenseChanged() } } }
+    /// The app sold on the website, without its licence: it talks to no printer, sends no alert and only shows the key screen.
+    var isLocked: Bool { licensing.map { $0.state != .active } ?? false }
+    /// The key screen, or what it says just after the activation.
+    var showsLicense: Bool { isLocked || licensing?.isWelcoming == true }
+
     /// Example data, in DEBUG only.
     var demo: PanelState?
 
@@ -101,7 +110,7 @@ final class AppModel {
 
     var panelState: PanelState {
         if let demo { return demo }
-        guard let printer = selected else { return .empty }
+        guard !isLocked, let printer = selected else { return .empty }
         let report = link?.report ?? PrinterReport()
         let current = history.current(serial: printer.serial, report: report), last = pastJobs.first
         let isWorking = report.phase.isWorking, places = spools.places(serial: printer.serial, report: report)
@@ -138,11 +147,12 @@ final class AppModel {
     /// The past prints of the printer on screen.
     var pastJobs: [JobRecord] { selected.map { history.past(serial: $0.serial) } ?? [] }
 
-    var panelHeight: CGFloat { keptHeight ?? panelState.height }
+    var panelHeight: CGFloat { keptHeight ?? (showsLicense ? Theme.homeHeight : panelState.height) }
 
     // MARK: Pages
 
     func open(_ page: Page) {
+        guard !isLocked else { return }
         noteSpoolSeen()
         if pages.isEmpty { keptHeight = panelState.height }
         if let place = page.askedPlace, !pages.contains(where: { $0.askedPlace == place }) { askedKind = spools.announced(serial: selectedID ?? "", at: place).map { (place, $0) } }
@@ -178,6 +188,7 @@ final class AppModel {
     func panelClosed() {
         noteFailureSeen()   // arrived while the panel was open
         isPanelOpen = false
+        licensing?.welcomed()
         defer { refreshEndedPage() }
         switch pages.last {
         case .address, .code, .spool, .emptySpool, .uncounted: break   // or weigh the spool
@@ -404,13 +415,20 @@ final class AppModel {
 
     // MARK: Connection
 
+    /// Activated, withdrawn, or read at last in a keychain that was locked.
+    private func licenseChanged() {
+        log.notice("license: \(self.isLocked ? "none" : "active", privacy: .public)")
+        backToMain()
+        connect()
+    }
+
     func connect() {
         link?.stop()
         link = nil
         camera.offer(nil)
         defer { refreshEndedPage(wasPrint: false) }
-        if demo == nil { notifier.follow(selected?.serial) }
-        guard demo == nil, let printer = selected, let code = AccessCodeStore.read(serial: printer.serial) else { return updateDiscovery() }
+        if demo == nil { notifier.follow(isLocked ? nil : selected?.serial) }
+        guard demo == nil, !isLocked, let printer = selected, let code = AccessCodeStore.read(serial: printer.serial) else { return updateDiscovery() }
         // The time of the last request is kept: at least 5 minutes between two, even after a restart.
         let link = PrinterLink(host: printer.host, serial: printer.serial, accessCode: code, model: printer.model, pins: settings.pins,
                                defaults: defaults, cacheDirectory: folder)
@@ -462,7 +480,7 @@ final class AppModel {
         var needed = false
         if isPanelOpen, pages.last == .add { needed = true }
         if let status = link?.status, status == .unreachable || status == .silent { needed = true }
-        if needed, demo == nil { discovery.start() } else { discovery.stop() }
+        if needed, demo == nil, !isLocked { discovery.start() } else { discovery.stop() }
     }
 
     private func heard(_ found: PrinterDiscovery.Found) {

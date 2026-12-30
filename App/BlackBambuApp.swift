@@ -41,6 +41,7 @@ final class BlackBambuApp: NSObject, NSApplicationDelegate {
             model.demo = DemoStates.named(CommandLine.arguments[i + 1])
         }
         #endif
+        readLicense()
         controller = PanelController(model: model)
         installEditMenu()
         model.connect()
@@ -48,8 +49,8 @@ final class BlackBambuApp: NSObject, NSApplicationDelegate {
         #if DEBUG
         Trials.checkPanelIfAsked(controller, model)
         #endif
-        if model.printers.isEmpty, model.demo == nil {
-            // First launch: we show where the app is.
+        if model.printers.isEmpty || model.isLocked, model.demo == nil {
+            // First launch, or no licence yet: we show where the app is.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [controller] in controller?.open() }
         }
 
@@ -67,12 +68,25 @@ final class BlackBambuApp: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// Only in the app sold on the website: it alone knows an address and a public key for it. Read before the first connection.
+    private func readLicense() {
+        #if DISTRIBUTION
+        #if DEBUG
+        let allowsThisMac = true   // the server of a trial
+        #else
+        let allowsThisMac = false
+        #endif
+        model.licensing = Licensing(info: Bundle.main.infoDictionary ?? [:], allowsThisMac: allowsThisMac)
+        Logger(subsystem: AppIdentity.identifier, category: "app").notice("license: \(self.model.licensing == nil ? "not asked for" : self.model.isLocked ? "none" : "active", privacy: .public)")
+        #endif
+    }
+
     /// Only in the app given to other Macs, and only if it knows an address and a key.
     private func offerUpdates() {
         #if DISTRIBUTION
         model.updates = Updates(info: Bundle.main.infoDictionary ?? [:]) { SparkleEngine() }
         #endif
-        guard let updates = model.updates, updates.shouldAsk(isSetUp: !model.printers.isEmpty) else { return }
+        guard let updates = model.updates, updates.shouldAsk(isSetUp: !model.printers.isEmpty && !model.isLocked) else { return }
         // A timer and not the main queue: the printer is still followed during the question.
         Timer.scheduledTimer(withTimeInterval: 3, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated {

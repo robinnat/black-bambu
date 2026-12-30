@@ -8,9 +8,12 @@ DEVELOPMENT_TEAM =
 APP_IDENTIFIER = local.black-bambu
 
 // Used by the BlackBambuDistribution target only. Without an address and a key, the updates do not exist in the app.
+// The licence neither: without its two values, the app asks for no key and runs as it is.
 DISTRIBUTION_SIGN_IDENTITY = -
 DISTRIBUTION_SIGN_FLAGS =
 UPDATE_FEED_URL =
 UPDATE_PUBLIC_KEY =
+LICENSE_URL =
+LICENSE_PUBLIC_KEY =
 
 #include? "Local.xcconfig"

@@ -80,7 +80,7 @@ final class PanelController: NSObject {
         button.imagePosition = text == nil ? .imageOnly : .imageLeading
         button.appearsDisabled = state.printerName != nil && state.dimmed
         button.setAccessibilityLabel("Black Bambu")
-        button.setAccessibilityValue(state.spokenStatus)
+        button.setAccessibilityValue(model.isLocked ? String(localized: "Ta clé de licence") : state.spokenStatus)
     }
 
     /// macOS works out the shadow once: it has to be made again while the bottom of the panel moves.

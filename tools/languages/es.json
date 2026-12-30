@@ -373,9 +373,41 @@
     "Écris un poids en grammes, par exemple 640.": "Escribe un peso en gramos, por ejemplo 640.",
     "Écris un prix, par exemple 20.": "Escribe un precio, por ejemplo 20.",
     "Éteindre la lumière": "Apagar la luz",
-    "échouée": "fallida"
+    "échouée": "fallida",
+    "Ta clé de licence": "Tu clave de licencia",
+    "Colle la clé reçue après ton achat. Elle sert sur 3 Mac, et l'app marche ensuite sans Internet.": "Pega la clave que recibiste tras la compra. Sirve para 3 Mac, y la app funciona después sin Internet.",
+    "« Activer » envoie à notre site cette clé et une empreinte de ce Mac, rien sur ton imprimante.": "«Activar» envía a nuestro sitio web esta clave y una huella de este Mac, nada sobre tu impresora.",
+    "Activer": "Activar",
+    "Activation...": "Activando...",
+    "Acheter": "Comprar",
+    "Retrouver ma clé": "Encontrar mi clave",
+    "Cherche l'e-mail reçu après ton achat : il contient ta clé, et le lien de ta page personnelle.": "Busca el correo que recibiste tras la compra: contiene tu clave y el enlace a tu página personal.",
+    "Licence illisible pour l'instant": "No se puede leer la licencia ahora",
+    "Le trousseau de ce Mac ne répond pas. Déverrouille-le, ou autorise Black Bambu à le lire. Rien n'est perdu.": "El llavero de este Mac no responde. Desbloquéalo o permite que Black Bambu lo lea. No se ha perdido nada.",
+    "Réessayer": "Reintentar",
+    "Licence active sur ce Mac": "Licencia activa en este Mac",
+    "Black Bambu marche maintenant sans Internet. Pour changer de Mac, retire-la d'abord dans les réglages.": "Black Bambu funciona ahora sin Internet. Para cambiar de Mac, quítala antes en los ajustes.",
+    "Mac activés avec cette clé": "Mac activados con esta clave",
+    "Licence": "Licencia",
+    "Active sur ce Mac": "Activa en este Mac",
+    "Retrait en cours...": "Quitando...",
+    "Retirer": "Quitar",
+    "Retirer la licence de ce Mac": "Quitar la licencia de este Mac",
+    "%@ La licence est toujours active ici.": "%@ La licencia sigue activa aquí.",
+    "Sa place se libère pour un autre Mac. Black Bambu ne suit plus ton imprimante ici, mais tes bobines et ton historique restent. Il faut Internet.": "Su plaza queda libre para otro Mac. Black Bambu deja de seguir tu impresora aquí, pero tus bobinas y tu historial se quedan. Hace falta Internet.",
+    "Cette clé contient une faute de frappe. Copie-la en entier, puis colle-la ici.": "Esta clave tiene un error de escritura. Cópiala entera y pégala aquí.",
+    "Aucun achat ne correspond à cette clé. Si tu viens de payer, réessaie dans une minute.": "Ninguna compra corresponde a esta clave. Si acabas de pagar, inténtalo de nuevo en un minuto.",
+    "Cet achat a été remboursé ou contesté : sa clé ne s'active plus. Il en faut une nouvelle.": "Esta compra fue reembolsada o disputada: su clave ya no se puede activar. Necesitas una nueva.",
+    "Cette clé sert déjà sur 3 Mac. Retire-la de l'un d'eux, dans ses réglages ou sur ta page personnelle.": "Esta clave ya se usa en 3 Mac. Quítala de uno de ellos, en sus ajustes o en tu página personal.",
+    "Cette clé a déjà servi sur 12 Mac différents. Écris-nous : l'adresse est dans ton e-mail d'achat.": "Esta clave ya se ha usado en 12 Mac distintos. Escríbenos: la dirección está en tu correo de compra.",
+    "Trop d'essais. Réessaie dans %lld min.": "Demasiados intentos. Inténtalo de nuevo en %lld min.",
+    "Trop d'essais. Réessaie dans quelques minutes.": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
+    "Le site n'a pas compris la demande. Installe la dernière version de Black Bambu, puis réessaie.": "El sitio web no ha entendido la solicitud. Instala la última versión de Black Bambu e inténtalo de nuevo.",
+    "Le site ne répond pas. Vérifie ta connexion, ou réessaie dans quelques minutes.": "El sitio web no responde. Comprueba tu conexión o inténtalo de nuevo en unos minutos.",
+    "Ce Mac n'est pas connecté à Internet. Connecte-le, puis réessaie.": "Este Mac no está conectado a Internet. Conéctalo e inténtalo de nuevo.",
+    "Le trousseau de ce Mac a refusé. Déverrouille-le, puis réessaie.": "El llavero de este Mac se ha negado. Desbloquéalo e inténtalo de nuevo."
   },
   "InfoPlist": {
-    "NSLocalNetworkUsageDescription": "Black Bambu se conecta a tu impresora en tu red local para mostrar su estado. Ese estado no sale de tu casa."
+    "NSLocalNetworkUsageDescription": "Black Bambu se conecta a tu impresora en tu red local para mostrar su estado. La app no envía ese estado a nadie."
   }
 }

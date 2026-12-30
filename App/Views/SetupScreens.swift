@@ -315,6 +315,11 @@ struct SettingsScreen: View {
     @Binding var kiloPrice: Double?
     var updates: Updates?
     var onUpdates: () -> Void = {}
+    /// True in the app sold on the website only.
+    var hasLicense = false
+    var onLicense: () -> Void = {}
+    /// For captures: the end of the page, as after scrolling.
+    var startsAtEnd = false
     var onPrinter: (SavedPrinter) -> Void = { _ in }
     var onAdd: () -> Void = {}
     var onBack: () -> Void = {}
@@ -353,9 +358,16 @@ struct SettingsScreen: View {
                     .padding(.bottom, 16)
                     group(String(localized: "Filament")) { kiloPriceRow }
                     Text("Utilisé pour une bobine sans prix.").style(.smallRegular).foregroundStyle(Theme.secondary).padding(.leading, 14).padding(.top, 8)
+                    if hasLicense {
+                        group(String(localized: "Licence")) {
+                            Button(action: onLicense) { Line(title: String(localized: "Active sur ce Mac")) }.buttonStyle(LineButtonStyle())
+                        }
+                        .padding(.top, 16)
+                    }
                 } }
                 .scrollIndicators(.never)
                 .scrollBounceBehavior(.basedOnSize)
+                .defaultScrollAnchor(startsAtEnd ? .bottom : nil)
                 // The last 4 points fade out: no tops of letters cut right above the notice.
                 .mask { VStack(spacing: 0) { Color.black; LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 4) } }
                 // With several printers, the page scrolls and stops above the notice, which takes one line or two.

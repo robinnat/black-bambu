@@ -3,6 +3,9 @@ import SwiftUI
 
 /// The sentences of the app. French is the source language, the others are in Localizable.xcstrings.
 enum Texts {
+    /// The one the app is shown in: "fr", "en", "pt-BR".
+    static var language: String { Bundle.main.preferredLocalizations.first ?? "en" }
+
     // MARK: Joining
 
     /// "PLA, about 850 g". The comma is not the same everywhere: it is in the translation. What is nil is left out, with nothing in its place.

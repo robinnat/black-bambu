@@ -5,6 +5,7 @@ import Foundation
 public enum AppIdentity {
     public static let identifier = Bundle.main.bundleIdentifier ?? "black-bambu.no-identifier"
     public static let keychainService = keychainService(for: identifier)
+    static let licenseService = identifier + SavedNames.license
 
     static func keychainService(for identifier: String) -> String { identifier + SavedNames.accessCode }
 }

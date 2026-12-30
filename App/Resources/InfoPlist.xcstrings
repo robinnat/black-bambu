@@ -6,55 +6,55 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambu verbindet sich in deinem lokalen Netzwerk mit deinem Drucker, um seinen Status anzuzeigen. Dieser Status verlässt dein Zuhause nicht."
+            "value": "Black Bambu verbindet sich in deinem lokalen Netzwerk mit deinem Drucker, um seinen Status anzuzeigen. Die App sendet diesen Status an niemanden."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambu connects to your printer on your local network to show its state. That state never leaves your home."
+            "value": "Black Bambu connects to your printer on your local network to show its state. The app sends that state to no one."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambu se conecta a tu impresora en tu red local para mostrar su estado. Ese estado no sale de tu casa."
+            "value": "Black Bambu se conecta a tu impresora en tu red local para mostrar su estado. La app no envía ese estado a nadie."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambu se connecte à ton imprimante sur ton réseau local pour afficher son état. Cet état ne sort pas de chez toi."
+            "value": "Black Bambu se connecte à ton imprimante sur ton réseau local pour afficher son état. L'app n'envoie cet état à personne."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambu si collega alla tua stampante sulla rete locale per mostrarne lo stato. Questo stato non esce da casa tua."
+            "value": "Black Bambu si collega alla tua stampante sulla rete locale per mostrarne lo stato. L'app non invia questo stato a nessuno."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambuは、ローカルネットワーク上のプリンターに接続して状態を表示します。プリンターの状態が家の外に送信されることはありません。"
+            "value": "Black Bambuは、ローカルネットワーク上のプリンターに接続して状態を表示します。アプリがプリンターの状態を誰かに送信することはありません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambu는 로컬 네트워크에 있는 프린터에 연결하여 상태를 표시합니다. 프린터 상태는 집 밖으로 나가지 않습니다."
+            "value": "Black Bambu는 로컬 네트워크에 있는 프린터에 연결하여 상태를 표시합니다. 앱은 프린터 상태를 누구에게도 보내지 않습니다."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Black Bambu se conecta à sua impressora pela rede local para mostrar o estado dela. Esse estado não sai da sua casa."
+            "value": "O Black Bambu se conecta à sua impressora pela rede local para mostrar o estado dela. O app não envia esse estado a ninguém."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Black Bambu 会通过本地网络连接你的打印机，以显示其状态。打印机的状态不会离开你的家。"
+            "value": "Black Bambu 会通过本地网络连接你的打印机，以显示其状态。应用不会将打印机的状态发送给任何人。"
           }
         }
       }

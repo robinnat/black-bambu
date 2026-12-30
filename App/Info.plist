@@ -37,6 +37,6 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Black Bambu connects to your printer on your local network to show its state. That state never leaves your home.</string>
+	<string>Black Bambu connects to your printer on your local network to show its state. The app sends that state to no one.</string>
 </dict>
 </plist>
