@@ -63,7 +63,7 @@ targets:
         # The identifier carries the data, the keychain entries and the permissions. It comes from Config/. A debug build always has its own.
         Debug: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER).debug }
         # Example data and trials do not exist in the normal app.
-        Release: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER), EXCLUDED_SOURCE_FILE_NAMES: DemoStates.swift SlotStates.swift Trials.swift }
+        Release: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER), EXCLUDED_SOURCE_FILE_NAMES: DemoStates.swift SlotStates.swift Trials.swift LicenseTrial.swift }
   # The same app, to be installed on other Macs. Same sources and same identifier: only the signature, the packaging and the updates change.
   BlackBambuDistribution:
     type: application
