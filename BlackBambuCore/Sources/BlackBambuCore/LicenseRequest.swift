@@ -5,7 +5,7 @@ public enum LicenseProblem: Equatable, Sendable {
     /// Seen by the app itself: nothing was sent.
     case typo
     case unknown, refunded
-    /// Already on 3 Macs. On 12 different ones since it was bought.
+    /// Already on as many Macs as it allows: the website knows how many. On 12 different ones since it was bought.
     case full, tooManyMacs
     case tooManyTries(minutes: Int?)
     /// The website did not understand the request: this version of the app is probably too old.

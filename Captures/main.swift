@@ -359,7 +359,7 @@ func run() {
     license("license-outage", .key, .outage)
     license("license-offline", .key, .offline)
     license("license-keychain", .key, .keychain)
-    license("license-active", .welcome(LicensePlaces(taken: 1, total: 3)))
+    license("license-active", .welcome(LicensePlaces(taken: 1, total: 2)))
     license("license-unreadable", .unreadable)
     func page(_ name: String, _ problem: LicenseProblem? = nil, isAsking: Bool = false, isConfirming: Bool = false) {
         guard wanted(name) else { return }

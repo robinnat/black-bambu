@@ -8,7 +8,7 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
 ### Ajouté
 
-- L'app du site te demande ta clé de licence une fois, sur 3 Mac au maximum, puis marche sans Internet. « Activer » et « Retirer » envoient à notre site la clé et une empreinte du Mac, rien sur ton imprimante.
+- L'app du site te demande ta clé de licence une fois, sur 2 Mac au maximum, puis marche sans Internet. « Activer » et « Retirer » envoient à notre site la clé et une empreinte du Mac, rien sur ton imprimante.
 - L'app peut chercher ses nouvelles versions une fois par jour. Elle te le demande d'abord, et rien ne s'installe sans ton clic.
 - Un clic droit sur l'icône de la barre des menus permet de chercher tout de suite. Le réglage se change quand tu veux.
 

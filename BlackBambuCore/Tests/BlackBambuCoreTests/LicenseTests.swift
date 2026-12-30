@@ -113,7 +113,7 @@ final class LicenseTests: XCTestCase {
     private func answer(_ status: Int, _ body: String, retryAfter: String? = nil) -> LicenseAnswer { LicenseAnswer(status: status, body: Data(body.utf8), retryAfter: retryAfter) }
 
     func testEveryAnswerOfTheContract() {
-        XCTAssertEqual(answer(200, #"{"v":1,"licence":"a.b","places":{"prises":1,"total":3}}"#), .license("a.b", LicensePlaces(taken: 1, total: 3)))
+        XCTAssertEqual(answer(200, #"{"v":1,"licence":"a.b","places":{"prises":1,"total":2}}"#), .license("a.b", LicensePlaces(taken: 1, total: 2)))
         XCTAssertEqual(answer(200, #"{"v":1,"licence":"a.b"}"#), .license("a.b", nil))
         XCTAssertEqual(answer(200, #"{"v":1,"retire":true}"#), .withdrawn)
         let problems: [(Int, String, LicenseProblem)] = [
@@ -357,13 +357,13 @@ final class LicensingTests: XCTestCase {
     }
 
     func testActivating() async throws {
-        let store = Store(), licensing = try make(store) { .license(Example.license, LicensePlaces(taken: 2, total: 3)) }
+        let store = Store(), licensing = try make(store) { .license(Example.license, LicensePlaces(taken: 1, total: 2)) }
         var changes = 0
         licensing.onChange = { changes += 1 }
         await licensing.activate("bb-0123 4567 89ab cdef t65q")
         XCTAssertEqual(licensing.state, .active)
         XCTAssertEqual(store.kept, good)
-        XCTAssertEqual(licensing.places, LicensePlaces(taken: 2, total: 3))
+        XCTAssertEqual(licensing.places, LicensePlaces(taken: 1, total: 2))
         XCTAssertTrue(licensing.isWelcoming)
         XCTAssertNil(licensing.problem)
         XCTAssertFalse(licensing.isAsking)

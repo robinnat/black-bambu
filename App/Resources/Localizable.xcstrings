@@ -4746,58 +4746,6 @@
         }
       }
     },
-    "Cette clé sert déjà sur 3 Mac. Retire-la de l'un d'eux, dans ses réglages ou sur ta page personnelle." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dieser Schlüssel wird schon auf 3 Macs genutzt. Entferne ihn von einem davon, in dessen Einstellungen oder auf deiner persönlichen Seite."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This key is already used on 3 Macs. Remove it from one of them, in its settings or on your personal page."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta clave ya se usa en 3 Mac. Quítala de uno de ellos, en sus ajustes o en tu página personal."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questa chiave è già in uso su 3 Mac. Rimuovila da uno di questi, nelle sue impostazioni o sulla tua pagina personale."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このキーはすでに3台のMacで使われています。そのうち1台の設定、またはあなた専用ページで解除してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "이 키는 이미 Mac 3대에서 사용 중입니다. 그중 한 대의 설정이나 개인 페이지에서 제거하십시오."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esta chave já está em uso em 3 Macs. Remova-a de um deles, nos ajustes ou na sua página pessoal."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此密钥已在 3 台 Mac 上使用。请在其中一台的设置中或你的个人页面上将其移除。"
-          }
-        }
-      }
-    },
     "Cette impression" : {
       "localizations" : {
         "de" : {
@@ -5838,54 +5786,54 @@
         }
       }
     },
-    "Colle la clé reçue après ton achat. Elle sert sur 3 Mac, et l'app marche ensuite sans Internet." : {
+    "Colle la clé reçue après ton achat. Une fois activée, l'app marche sans Internet." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Füge den Schlüssel ein, den du nach dem Kauf bekommen hast. Er gilt für 3 Macs, danach läuft die App ohne Internet."
+            "value" : "Füge den Schlüssel ein, den du nach dem Kauf bekommen hast. Einmal aktiviert, läuft die App ohne Internet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste the key you got after your purchase. It works on 3 Macs, and the app then runs without the internet."
+            "value" : "Paste the key you got after your purchase. Once activated, the app runs without the internet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pega la clave que recibiste tras la compra. Sirve para 3 Mac, y la app funciona después sin Internet."
+            "value" : "Pega la clave que recibiste tras la compra. Una vez activada, la app funciona sin Internet."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incolla la chiave ricevuta dopo l'acquisto. Vale per 3 Mac, poi l'app funziona senza Internet."
+            "value" : "Incolla la chiave ricevuta dopo l'acquisto. Una volta attivata, l'app funziona senza Internet."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "購入後に届いたキーを貼り付けてください。Mac 3台まで使え、その後はインターネットなしで動作します。"
+            "value" : "購入後に届いたキーを貼り付けてください。有効にした後は、インターネットなしで動作します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "구매 후 받은 키를 붙여넣으십시오. Mac 3대에서 사용할 수 있으며, 이후에는 인터넷 없이 작동합니다."
+            "value" : "구매 후 받은 키를 붙여넣으십시오. 활성화한 후에는 인터넷 없이 작동합니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cole a chave recebida depois da compra. Ela vale para 3 Macs, e o app funciona depois sem internet."
+            "value" : "Cole a chave recebida depois da compra. Depois de ativado, o app funciona sem internet."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请粘贴购买后收到的密钥。它可用于 3 台 Mac，之后应用无需联网即可运行。"
+            "value" : "请粘贴购买后收到的密钥。激活后，应用无需联网即可运行。"
           }
         }
       }
@@ -16292,6 +16240,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "振动测试"
+          }
+        }
+      }
+    },
+    "Toutes les places de cette clé sont prises. Retire-la d'un autre Mac, dans ses réglages ou sur ta page personnelle." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Plätze dieses Schlüssels sind belegt. Entferne ihn von einem anderen Mac, in dessen Einstellungen oder auf deiner persönlichen Seite."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All the places for this key are taken. Remove it from another Mac, in its settings or on your personal page."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las plazas de esta clave están ocupadas. Quítala de otro Mac, en sus ajustes o en tu página personal."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutti i posti di questa chiave sono occupati. Rimuovila da un altro Mac, nelle sue impostazioni o sulla tua pagina personale."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このキーで使えるMacの台数に達しています。別のMacの設定、またはあなた専用ページで解除してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 키로 사용할 수 있는 Mac 수가 모두 찼습니다. 다른 Mac의 설정이나 개인 페이지에서 제거하십시오."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos os lugares desta chave estão ocupados. Remova-a de outro Mac, nos ajustes dele ou na sua página pessoal."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此密钥的名额已用完。请在另一台 Mac 的设置中或你的个人页面上将其移除。"
           }
         }
       }

@@ -24,7 +24,7 @@ the documentation and tested with invented reports. If you own one, [tell us wha
 
 ## Install it
 **Ready to use**: the app signed and checked by Apple, which finds its own updates, is a one-time purchase on [blackbambu.sygen.io](https://blackbambu.sygen.io). It is the same app, and it pays for the
-work. You paste a license key once, on up to 3 Macs. It needs a Mac with Apple silicon and macOS 14 or later.
+work. You paste a license key once, on up to 2 Macs. It needs a Mac with Apple silicon and macOS 14 or later.
 
 **Or build it yourself**, for free. You need a Mac with macOS 14 or later, Xcode (made with 27.3, older ones were not tried) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 No Apple account, no certificate.

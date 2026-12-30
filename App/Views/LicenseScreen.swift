@@ -54,7 +54,7 @@ struct LicenseScreen: View {
     private var entry: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Ta clé de licence").style(.value)
-            Text("Colle la clé reçue après ton achat. Elle sert sur 3 Mac, et l'app marche ensuite sans Internet.")
+            Text("Colle la clé reçue après ton achat. Une fois activée, l'app marche sans Internet.")
                 .style(.detail).foregroundStyle(Theme.detail).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
             TextField("", text: $key, prompt: Text(verbatim: "BB-XXXX-XXXX-XXXX-XXXX-XXXX").foregroundStyle(Theme.disabled))
                 .modifier(FieldStyle(isFocused: isFocused || !example.isEmpty, isWrong: problem != nil))
@@ -195,7 +195,7 @@ extension LicenseProblem {
         case .typo: String(localized: "Cette clé contient une faute de frappe. Copie-la en entier, puis colle-la ici.")
         case .unknown: String(localized: "Aucun achat ne correspond à cette clé. Si tu viens de payer, réessaie dans une minute.")
         case .refunded: String(localized: "Cet achat a été remboursé ou contesté : sa clé ne s'active plus. Il en faut une nouvelle.")
-        case .full: String(localized: "Cette clé sert déjà sur 3 Mac. Retire-la de l'un d'eux, dans ses réglages ou sur ta page personnelle.")
+        case .full: String(localized: "Toutes les places de cette clé sont prises. Retire-la d'un autre Mac, dans ses réglages ou sur ta page personnelle.")
         case .tooManyMacs: String(localized: "Cette clé a déjà servi sur 12 Mac différents. Écris-nous : l'adresse est dans ton e-mail d'achat.")
         case .tooManyTries(let minutes?): String(localized: "Trop d'essais. Réessaie dans \(minutes) min.")
         case .tooManyTries(nil): String(localized: "Trop d'essais. Réessaie dans quelques minutes.")

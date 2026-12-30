@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- The app from the website asks for your license key once, on up to 3 Macs, then works without the internet. "Activate" and "Remove" send our site the key and a fingerprint of the Mac, nothing about your printer.
+- The app from the website asks for your license key once, on up to 2 Macs, then works without the internet. "Activate" and "Remove" send our site the key and a fingerprint of the Mac, nothing about your printer.
 - The app can look for its new versions once a day. It asks you first, and nothing installs without your click.
 - Right-click the menu bar icon to check right away. You can change the setting whenever you like.
 
