@@ -64,6 +64,7 @@ words changes from one language to another. The vocabulary is in `tools/language
 | Prints not counted | `UncountedScreen` | Which finished prints has no spool paid for? |
 | History, month summary | `HistoryScreen`, `SummaryScreen` | What was printed, with how much filament, at what cost? |
 | Settings, add a printer | `SetupScreens` | |
+| License key, license | `LicenseScreen` | Only in the app sold on the website: is it activated on this Mac? |
 
 **A print that ends** keeps its page for 10 minutes, then the panel goes back home. A failure waits until it has been seen. The page never changes while
 someone is looking at it.

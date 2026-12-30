@@ -24,7 +24,7 @@ the documentation and tested with invented reports. If you own one, [tell us wha
 
 ## Install it
 **Ready to use**: the app signed and checked by Apple, which finds its own updates, is a one-time purchase on [blackbambu.sygen.io](https://blackbambu.sygen.io). It is the same app, and it pays for the
-work. It needs a Mac with Apple silicon and macOS 14 or later.
+work. You paste a license key once, on up to 3 Macs. It needs a Mac with Apple silicon and macOS 14 or later.
 
 **Or build it yourself**, for free. You need a Mac with macOS 14 or later, Xcode (made with 27.3, older ones were not tried) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 No Apple account, no certificate.
@@ -43,19 +43,23 @@ Its icon appears in the menu bar. Click it, choose your printer, and type the ac
 
 What is different in the app you build:
 - it has its own identifier, so it never opens the data of the app from the website, and the other way round. One of the two at a time is enough for a printer;
+- it asks for no license key, and nothing is locked: it has neither the address nor the public key the app from the website uses for that;
 - it does not look for updates: it has neither an address nor a key for them;
 - it is signed for your Mac only. After a new build, macOS may ask you again for the keychain, the local network or the notifications. Your own Apple team avoids that: see `Config/Local.example.xcconfig`.
 
 ## What it sends, and where
 - **To the printer, on your local network**: a request for its state, once every 5 minutes at most, and the light, when you click. These are the only two messages the code can write
   (`PrinterRequest.swift`), and a test checks it. It also reads the image and the weight of the current print on the printer's card. It writes and erases nothing there.
-- **To us**: nothing. No account, no server, no statistics. The app from the website asks the site for a newer version once a day, only if you said yes.
-- **On your Mac**: the access code in the keychain, and the rest in the folder of the app. The camera image is never saved.
+- **To us, from the app you build**: nothing. It makes no request to any website.
+- **To us, from the app of the website**: two things, and never anything about your printer or your prints. Your license key and a fingerprint of the Mac, when you click
+  "Activate", then never again unless you click "Remove the license from this Mac". The fingerprint is a hash made from the key and the identifier of the Mac: the identifier itself
+  is not sent (`License.swift`). And a request for the list of versions, once a day, only if you said yes. No account and no statistics.
+- **On your Mac**: the access code and the license in the keychain, and the rest in the folder of the app. The camera image is never saved.
 
 ## What it will not do
 - **Get around the authorizations of Bambu Lab.** When a printer refuses a command, the app says so and stops there. It never asks you to turn on "LAN Only" or "Developer Mode".
 - **Start, pause or stop a print, or change its speed or its temperatures.** This is done on the printer, in Bambu Studio or in Bambu Handy.
-- **Ask for an account, or send anything to a server.** There is none.
+- **Ask for an account, or collect statistics.** What leaves the app is the list above, and nothing else.
 
 ## In this repository
 | Folder | What is in it |

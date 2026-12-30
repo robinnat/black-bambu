@@ -4,10 +4,11 @@ Ce qui change dans l'app, version par version. La 1.0.0 est la première version
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
-## [1.0.1] - 2026-12-30
+## [1.0.1] - 2026-12-31
 
 ### Ajouté
 
+- L'app du site te demande ta clé de licence une fois, sur 3 Mac au maximum, puis marche sans Internet. « Activer » et « Retirer » envoient à notre site la clé et une empreinte du Mac, rien sur ton imprimante.
 - L'app peut chercher ses nouvelles versions une fois par jour. Elle te le demande d'abord, et rien ne s'installe sans ton clic.
 - Un clic droit sur l'icône de la barre des menus permet de chercher tout de suite. Le réglage se change quand tu veux.
 
@@ -28,7 +29,7 @@ Première version publique. Pour les AMS et les modèles autres que l'A1 mini : 
 - L'historique garde les impressions vues par l'app, avec leur durée et leur filament. Donne le prix de ta bobine pour voir aussi leur coût.
 - La caméra s'ouvre dans le panneau, en un clic, pour les séries A1 et P1.
 - La lumière de l'imprimante s'allume et s'éteint depuis le panneau.
-- Pas de compte, pas de serveur : l'app parle à ton imprimante sur ton réseau local, et tes données restent sur ton Mac.
+- Pas de compte : l'app parle à ton imprimante sur ton réseau local et ne nous envoie rien sur elle. Tes bobines et ton historique restent sur ton Mac.
 - L'app est en neuf langues.
 - Il faut un Mac avec une puce Apple (M1 ou plus récente) et macOS 14 ou plus récent.
 
