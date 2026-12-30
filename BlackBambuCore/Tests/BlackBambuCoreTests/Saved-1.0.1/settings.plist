@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>certificats</key>
+	<dict>
+		<key>0300AA000000000</key>
+		<string>0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a</string>
+	</dict>
+	<key>choisie</key>
+	<string>01P00A000000001</string>
+	<key>imprimantes</key>
+	<data>
+	W3sibW9kZWwiOnsiZmFtaWx5IjoiYTFtaW5pIiwibmFtZSI6IkExIG1pbmkifSwic2Vy
+	aWFsIjoiMDMwMEFBMDAwMDAwMDAwIiwibmFtZSI6IldvcmtzaG9wIiwiaG9zdCI6IjE5
+	Mi4xNjguMC4yIn0seyJtb2RlbCI6eyJmYW1pbHkiOiJlbmNsb3NlZCIsIm5hbWUiOiJQ
+	MVMifSwic2VyaWFsIjoiMDFQMDBBMDAwMDAwMDAxIiwibmFtZSI6IlAxUyIsImhvc3Qi
+	OiIxOTIuMTY4LjAuMyJ9XQ==
+	</data>
+	<key>notifications</key>
+	<false/>
+	<key>prixAuKilo</key>
+	<real>18.5</real>
+	<key>pushall.2d26c911f09dc430</key>
+	<date>2026-09-21T14:13:20Z</date>
+</dict>
+</plist>

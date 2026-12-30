@@ -1,0 +1,12 @@
+name: An idea
+description: Something the app could show or do.
+title: "[idea] "
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: "The app reads the printer, it does not drive it. A new command, an account, a server or a way around the authorizations of Bambu Lab will not be accepted: see CONTRIBUTING.md."
+  - type: textarea
+    id: need
+    attributes: { label: What you would like to know or do, description: "The situation, more than the solution." }
+    validations: { required: true }

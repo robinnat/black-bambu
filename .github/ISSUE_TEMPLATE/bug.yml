@@ -1,0 +1,22 @@
+name: Something is wrong
+description: The app closes, shows something false, or a text is not right.
+title: "[bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please leave out your access code, your serial number, your network address and the names of your prints. This page is public. For a security problem, use the Security tab instead."
+  - type: textarea
+    id: what
+    attributes: { label: What happens, description: "And what you expected." }
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes: { label: How to see it again }
+  - type: input
+    id: version
+    attributes: { label: Version of the app and of macOS, description: "At the bottom of the settings. Say if you built it yourself." }
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes: { label: Printer }

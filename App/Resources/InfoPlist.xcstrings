@@ -1,0 +1,64 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambu verbindet sich in deinem lokalen Netzwerk mit deinem Drucker, um seinen Status anzuzeigen. Dieser Status verlässt dein Zuhause nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambu connects to your printer on your local network to show its state. That state never leaves your home."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambu se conecta a tu impresora en tu red local para mostrar su estado. Ese estado no sale de tu casa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambu se connecte à ton imprimante sur ton réseau local pour afficher son état. Cet état ne sort pas de chez toi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambu si collega alla tua stampante sulla rete locale per mostrarne lo stato. Questo stato non esce da casa tua."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambuは、ローカルネットワーク上のプリンターに接続して状態を表示します。プリンターの状態が家の外に送信されることはありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambu는 로컬 네트워크에 있는 프린터에 연결하여 상태를 표시합니다. 프린터 상태는 집 밖으로 나가지 않습니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Black Bambu se conecta à sua impressora pela rede local para mostrar o estado dela. Esse estado não sai da sua casa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Black Bambu 会通过本地网络连接你的打印机，以显示其状态。打印机的状态不会离开你的家。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

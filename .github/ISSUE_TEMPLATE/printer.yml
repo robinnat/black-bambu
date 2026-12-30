@@ -1,0 +1,26 @@
+name: My printer
+description: It works, it does not, or a value is wrong. Only the A1 mini was tried for real, so every report counts.
+title: "[printer] "
+labels: [printer]
+body:
+  - type: markdown
+    attributes:
+      value: "Please leave out your access code, your serial number, your network address and the names of your prints. This page is public."
+  - type: input
+    id: model
+    attributes: { label: Printer, description: "The model, and its firmware version if you can.", placeholder: "P1S, firmware 01.08" }
+    validations: { required: true }
+  - type: input
+    id: spools
+    attributes: { label: Spools, description: "External spool, AMS, AMS lite, AMS 2 Pro, AMS HT... and how many.", placeholder: "Two AMS 2 Pro" }
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes: { label: What the app shows correctly }
+  - type: textarea
+    id: wrong
+    attributes: { label: What is wrong or missing, description: "What the app shows, and what the screen of the printer or Bambu Studio says at the same moment. A cropped screenshot helps." }
+  - type: input
+    id: version
+    attributes: { label: Version of the app, description: "At the bottom of the settings. Say if you built it yourself." }
+    validations: { required: true }

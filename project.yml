@@ -1,0 +1,143 @@
+name: BlackBambu
+options:
+  # The texts of the app are written in French in the code: the French text is the key in the string catalogue.
+  developmentLanguage: fr
+  deploymentTarget: { macOS: "14.0" }
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+packages:
+  BlackBambuCore: { path: BlackBambuCore }
+  # The updates, for the distributed app only. Pinned to the commit of version 2.11.1: to change it, first read again what it sends.
+  Sparkle: { url: https://github.com/sparkle-project/Sparkle, revision: 7653e0fd5fedeac1951de8059ca891396f8b808c }
+configFiles: { Debug: Config/Base.xcconfig, Release: Config/Base.xcconfig }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.1"
+    CURRENT_PROJECT_VERSION: "22"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    # The identity and the team are in Config/: nobody needs an Apple account to build the app.
+    CODE_SIGN_STYLE: Manual
+targets:
+  BlackBambu:
+    type: application
+    platform: macOS
+    sources: &sources
+      - { path: App, excludes: [Info.plist, BlackBambu.entitlements] }
+      - path: Captures/DemoStates.swift
+      - path: Captures/SlotStates.swift
+      - { path: Licenses, buildPhase: resources }
+      # The drawings of the machines: the file of docs/design/printers, without a copy.
+      - { path: docs/design/printers/parts.json, buildPhase: resources }
+    dependencies: &dependencies
+      - package: BlackBambuCore
+      - { sdk: SceneKit.framework }
+    info:
+      path: App/Info.plist
+      properties: &info
+        LSUIElement: true
+        CFBundleDisplayName: Black Bambu
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The language shown to someone whose language the app does not speak. The texts themselves are written in French.
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [fr, en, de, es, it, pt-BR, ja, zh-Hans, ko]
+        LSApplicationCategoryType: public.app-category.utilities
+        NSLocalNetworkUsageDescription: Black Bambu connects to your printer on your local network to show its state. That state never leaves your home.
+    entitlements:
+      path: App/BlackBambu.entitlements
+      properties: &entitlements
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+    settings:
+      base:
+        PRODUCT_NAME: Black Bambu
+        PRODUCT_MODULE_NAME: BlackBambu
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs: &configs
+        # The identifier carries the data, the keychain entries and the permissions. It comes from Config/. A debug build always has its own.
+        Debug: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER).debug }
+        # Example data and trials do not exist in the normal app.
+        Release: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER), EXCLUDED_SOURCE_FILE_NAMES: DemoStates.swift SlotStates.swift Trials.swift }
+  # The same app, to be installed on other Macs. Same sources and same identifier: only the signature, the packaging and the updates change.
+  BlackBambuDistribution:
+    type: application
+    platform: macOS
+    sources: *sources
+    dependencies:
+      - package: BlackBambuCore
+      - { sdk: SceneKit.framework }
+      - package: Sparkle
+    info:
+      path: Distribution/Info.plist
+      properties:
+        <<: *info
+        # Empty, the updates do not exist: no request, no question, no line in the settings.
+        SUFeedURL: $(UPDATE_FEED_URL)
+        SUPublicEDKey: $(UPDATE_PUBLIC_KEY)
+        # Nothing is asked to the website until the person says yes, then once a day at most.
+        SUEnableAutomaticChecks: false
+        SUScheduledCheckInterval: 86400
+        # Nothing is installed without a click.
+        SUAllowsAutomaticUpdates: false
+        SUAllowsPackageUpdates: false
+        SUEnableInstallerLauncherService: true
+        # The signature is checked before anything is opened, the one of the feed too.
+        SUVerifyUpdateBeforeExtraction: true
+        SURequireSignedFeed: true
+        SURequireFeedBundleIdentifier: true
+    entitlements:
+      path: Distribution/BlackBambu.entitlements
+      properties:
+        <<: *entitlements
+        # The app stays in its sandbox: Sparkle's installer replaces the app, and these two names are how they talk.
+        com.apple.security.temporary-exception.mach-lookup.global-name: [$(PRODUCT_BUNDLE_IDENTIFIER)-spks, $(PRODUCT_BUNDLE_IDENTIFIER)-spki]
+    settings:
+      base:
+        PRODUCT_NAME: Black Bambu
+        PRODUCT_MODULE_NAME: BlackBambu
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DISTRIBUTION
+        ENABLE_HARDENED_RUNTIME: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # To add the Intel Macs: "arm64 x86_64". Nothing else to change.
+        ARCHS: arm64
+        CODE_SIGN_IDENTITY: $(DISTRIBUTION_SIGN_IDENTITY)
+        # Apple refuses the debugging right, and asks for a timestamp (Config/).
+        CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+        OTHER_CODE_SIGN_FLAGS: $(DISTRIBUTION_SIGN_FLAGS)
+      configs: *configs
+  BlackBambuCaptures:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes: [BlackBambuApp.swift, Trials.swift, UpdateTrial.swift, PanelController.swift, Views/PanelView.swift, Info.plist, BlackBambu.entitlements]
+      - Captures
+      - { path: docs/design/printers/parts.json, buildPhase: resources }
+    dependencies:
+      - package: BlackBambuCore
+      - { sdk: SceneKit.framework }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER).captures
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_LSUIElement: YES
+        CODE_SIGN_IDENTITY: "-"
+schemes:
+  BlackBambu:
+    build: { targets: { BlackBambu: all } }
+    run: { config: Debug }
+    # Command-U in Xcode. The same as "swift test" in BlackBambuCore.
+    test: { config: Debug, targets: [{ package: BlackBambuCore/BlackBambuCoreTests }] }
+    archive: { config: Release }
+  BlackBambuCaptures:
+    build: { targets: { BlackBambuCaptures: all } }
+  BlackBambuDistribution:
+    build: { targets: { BlackBambuDistribution: [archive] } }
+    archive: { config: Release }

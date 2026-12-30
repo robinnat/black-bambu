@@ -1,0 +1,19 @@
+.DS_Store
+.build/
+.swiftpm/
+__pycache__/
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+# Never a key nor a certificate here.
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+# Local values: Apple team, update feed and key.
+Config/Local.xcconfig
+# Both packages are pinned by commit in Package.swift and project.yml. Xcode and swift would write this file differently.
+Package.resolved
+# Made by xcodegen.
+*.xcodeproj/

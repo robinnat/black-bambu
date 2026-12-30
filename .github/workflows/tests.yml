@@ -1,0 +1,36 @@
+# The tests and the builds, exactly as a contributor runs them. No secret, no certificate, no Apple account.
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "tests-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  tests:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with: { persist-credentials: false }
+      - name: Changelog, translations and drawings
+        run: |
+          tools/check_changelog.py
+          tools/store_translations.py
+          node docs/design/printers/build.mjs
+          git diff --exit-code
+      - name: Tests
+        run: swift test --package-path BlackBambuCore
+      - name: Project
+        run: |
+          brew install xcodegen
+          xcodegen
+          git diff --exit-code
+      - name: App
+        run: |
+          xcodebuild -project BlackBambu.xcodeproj -scheme BlackBambu -configuration Debug -derivedDataPath build/dd build -quiet
+          tools/check_translations.py
+          xcodebuild -project BlackBambu.xcodeproj -scheme BlackBambu -configuration Release -derivedDataPath build/dd build -quiet
+      - name: Captures and distributed app
+        run: |
+          xcodebuild -project BlackBambu.xcodeproj -scheme BlackBambuCaptures -configuration Debug -derivedDataPath build/dd build -quiet
+          xcodebuild -project BlackBambu.xcodeproj -scheme BlackBambuDistribution -derivedDataPath build/dd archive -archivePath build/BlackBambuDistribution.xcarchive -quiet
