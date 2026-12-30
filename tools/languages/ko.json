@@ -372,9 +372,41 @@
     "Écris un poids en grammes, par exemple 640.": "무게를 그램으로 입력하십시오(예: 640).",
     "Écris un prix, par exemple 20.": "가격을 입력하십시오(예: 20).",
     "Éteindre la lumière": "램프 끄기",
-    "échouée": "실패"
+    "échouée": "실패",
+    "Ta clé de licence": "라이선스 키",
+    "Colle la clé reçue après ton achat. Une fois activée, l'app marche sans Internet.": "구매 후 받은 키를 붙여넣으십시오. 활성화한 후에는 인터넷 없이 작동합니다.",
+    "« Activer » envoie à notre site cette clé et une empreinte de ce Mac, rien sur ton imprimante.": "‘활성화’를 누르면 이 키와 이 Mac의 식별값을 저희 웹사이트로 보냅니다. 프린터 정보는 보내지 않습니다.",
+    "Activer": "활성화",
+    "Activation...": "활성화 중...",
+    "Acheter": "구매",
+    "Retrouver ma clé": "내 키 찾기",
+    "Cherche l'e-mail reçu après ton achat : il contient ta clé, et le lien de ta page personnelle.": "구매 후 받은 이메일을 찾아보십시오. 키와 개인 페이지 링크가 들어 있습니다.",
+    "Licence illisible pour l'instant": "지금은 라이선스를 읽을 수 없습니다",
+    "Le trousseau de ce Mac ne répond pas. Déverrouille-le, ou autorise Black Bambu à le lire. Rien n'est perdu.": "이 Mac의 키체인이 응답하지 않습니다. 잠금을 해제하거나 Black Bambu가 읽도록 허용하십시오. 데이터는 그대로 있습니다.",
+    "Réessayer": "다시 시도",
+    "Licence active sur ce Mac": "이 Mac에서 라이선스 활성화됨",
+    "Black Bambu marche maintenant sans Internet. Pour changer de Mac, retire-la d'abord dans les réglages.": "이제 Black Bambu가 인터넷 없이 작동합니다. Mac을 바꾸려면 먼저 설정에서 라이선스를 제거하십시오.",
+    "Mac activés avec cette clé": "이 키로 활성화한 Mac",
+    "Licence": "라이선스",
+    "Active sur ce Mac": "이 Mac에서 활성화됨",
+    "Retrait en cours...": "제거 중...",
+    "Retirer": "제거",
+    "Retirer la licence de ce Mac": "이 Mac에서 라이선스 제거",
+    "%@ La licence est toujours active ici.": "%@ 라이선스는 이 Mac에서 계속 유효합니다.",
+    "Sa place se libère pour un autre Mac. Black Bambu ne suit plus ton imprimante ici, mais tes bobines et ton historique restent. Il faut Internet.": "다른 Mac에서 사용할 수 있게 됩니다. 이 Mac에서는 프린터가 더 이상 표시되지 않지만 스풀과 기록은 남습니다. 인터넷이 필요합니다.",
+    "Cette clé contient une faute de frappe. Copie-la en entier, puis colle-la ici.": "키에 오타가 있습니다. 키 전체를 복사하여 여기에 붙여넣으십시오.",
+    "Aucun achat ne correspond à cette clé. Si tu viens de payer, réessaie dans une minute.": "이 키에 해당하는 구매가 없습니다. 방금 결제했다면 1분 후 다시 시도하십시오.",
+    "Cet achat a été remboursé ou contesté : sa clé ne s'active plus. Il en faut une nouvelle.": "환불되었거나 이의가 제기된 구매입니다. 이 키는 더 이상 활성화할 수 없으며 새 키가 필요합니다.",
+    "Toutes les places de cette clé sont prises. Retire-la d'un autre Mac, dans ses réglages ou sur ta page personnelle.": "이 키로 사용할 수 있는 Mac 수가 모두 찼습니다. 다른 Mac의 설정이나 개인 페이지에서 제거하십시오.",
+    "Cette clé a déjà servi sur 12 Mac différents. Écris-nous : l'adresse est dans ton e-mail d'achat.": "이 키는 이미 서로 다른 Mac 12대에서 사용되었습니다. 저희에게 연락하십시오. 주소는 구매 이메일에 있습니다.",
+    "Trop d'essais. Réessaie dans %lld min.": "시도 횟수가 너무 많습니다. %lld분 후 다시 시도하십시오.",
+    "Trop d'essais. Réessaie dans quelques minutes.": "시도 횟수가 너무 많습니다. 몇 분 후 다시 시도하십시오.",
+    "Le site n'a pas compris la demande. Installe la dernière version de Black Bambu, puis réessaie.": "웹사이트가 요청을 이해하지 못했습니다. 최신 버전의 Black Bambu를 설치한 후 다시 시도하십시오.",
+    "Le site ne répond pas. Vérifie ta connexion, ou réessaie dans quelques minutes.": "웹사이트가 응답하지 않습니다. 연결을 확인하거나 몇 분 후 다시 시도하십시오.",
+    "Ce Mac n'est pas connecté à Internet. Connecte-le, puis réessaie.": "이 Mac이 인터넷에 연결되어 있지 않습니다. 연결한 후 다시 시도하십시오.",
+    "Le trousseau de ce Mac a refusé. Déverrouille-le, puis réessaie.": "이 Mac의 키체인이 거부했습니다. 잠금을 해제한 후 다시 시도하십시오."
   },
   "InfoPlist": {
-    "NSLocalNetworkUsageDescription": "Black Bambu는 로컬 네트워크에 있는 프린터에 연결하여 상태를 표시합니다. 프린터 상태는 집 밖으로 나가지 않습니다."
+    "NSLocalNetworkUsageDescription": "Black Bambu는 로컬 네트워크에 있는 프린터에 연결하여 상태를 표시합니다. 앱은 프린터 상태를 누구에게도 보내지 않습니다."
   }
 }

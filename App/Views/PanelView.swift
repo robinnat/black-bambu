@@ -10,14 +10,18 @@ struct PanelView: View {
 
     var body: some View {
         let depth = model.pages.count
-        let state = model.panelState
-        PanelFrame(height: model.panelHeight, arrowX: placement.arrowX, hasGlow: state.hasGlow && depth == 0,
-                   glowFloor: state.glowFloor, glowFadeOut: depth > 0 ? 0.18 : state.dimmed ? 0.6 : 0.25, hasGrid: state.hasGrid) {
+        let state = model.panelState, license = model.showsLicense ? model.licensing : nil
+        PanelFrame(height: model.panelHeight, arrowX: placement.arrowX, hasGlow: state.hasGlow && depth == 0 && license == nil,
+                   glowFloor: state.glowFloor, glowFadeOut: depth > 0 ? 0.18 : state.dimmed ? 0.6 : 0.25, hasGrid: state.hasGrid && license == nil) {
             layer(0, of: depth) {
-                // The end time moves on even without a new report.
-                TimelineView(.periodic(from: .now, by: 20)) { _ in
-                    MainScreen(state: model.panelState, onRepair: repair, onSettings: { model.open(.settings) }, onFilament: { model.open(.filament) }, onHistory: { model.open(.history) },
-                               onSpools: { model.open(.spools) }, onCamera: model.camera.toggle, onLight: model.switchLight)
+                if let license {
+                    keyScreen(license)
+                } else {
+                    // The end time moves on even without a new report.
+                    TimelineView(.periodic(from: .now, by: 20)) { _ in
+                        MainScreen(state: model.panelState, onRepair: repair, onSettings: { model.open(.settings) }, onFilament: { model.open(.filament) }, onHistory: { model.open(.history) },
+                                   onSpools: { model.open(.spools) }, onCamera: model.camera.toggle, onLight: model.switchLight)
+                    }
                 }
             }
             // All the open pages stay in place: the code already typed survives a detour by the address.
@@ -30,6 +34,13 @@ struct PanelView: View {
         .animation(reduceMotion || !model.isPanelOpen ? nil : .easeInOut(duration: 0.25), value: model.panelHeight)
         .frame(maxHeight: .infinity, alignment: .top)
         .environment(\.isPanelVisible, model.isPanelOpen)
+    }
+
+    private func keyScreen(_ license: Licensing) -> some View {
+        LicenseScreen(stage: license.isWelcoming ? .welcome(license.places) : license.state == .unreadable ? .unreadable : .key,
+                      problem: license.problem, isAsking: license.isAsking, height: model.panelHeight, website: license.website,
+                      onActivate: { key in Task { await license.activate(key) } }, onEdit: license.forgetProblem,
+                      onBuy: { onClose(); NSWorkspace.shared.open(license.shop(language: Texts.language)) }, onRetry: license.readAgain, onContinue: license.welcomed)
     }
 
     private func layer<Content: View>(_ index: Int, of top: Int, @ViewBuilder content: () -> Content) -> some View {
@@ -101,7 +112,13 @@ struct PanelView: View {
                 printers: model.printers, selectedID: model.selectedID, status: model.link?.status ?? .accessDenied,
                 height: model.panelHeight, notifications: Bindable(model.notifier).enabled, kiloPrice: $model.kiloPrice,
                 updates: model.updates, onUpdates: { onClose(); model.updates?.check() },
+                hasLicense: model.licensing != nil, onLicense: { model.licensing?.forgetProblem(); model.open(.license) },
                 onPrinter: { model.open(.printer($0.serial)) }, onAdd: { model.open(.add) }, onBack: model.back)
+        case .license:
+            if let license = model.licensing {
+                LicensePage(problem: license.problem, isAsking: license.isAsking, height: model.panelHeight,
+                            onWithdraw: { Task { await license.withdraw() } }, onBack: model.back)
+            }
         case .printer(let serial):
             if let printer = model.printer(serial) {
                 PrinterScreen(

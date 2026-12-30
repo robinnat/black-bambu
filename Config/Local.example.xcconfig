@@ -8,8 +8,11 @@ DEVELOPMENT_TEAM =
 APP_IDENTIFIER = local.black-bambu
 
 // Only to distribute your own version of the app, under your own name, with your own update feed and key.
+// The two LICENSE_ values are for an app that is sold with a key. Left empty, it asks for none.
 // "//" starts a comment here: write https:/$()/example.com/feed.xml
 DISTRIBUTION_SIGN_IDENTITY = -
 DISTRIBUTION_SIGN_FLAGS =
 UPDATE_FEED_URL =
 UPDATE_PUBLIC_KEY =
+LICENSE_URL =
+LICENSE_PUBLIC_KEY =

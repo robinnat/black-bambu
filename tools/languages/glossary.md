@@ -42,6 +42,11 @@ French is the language of the source texts. A new text starts there, then gets i
 | high flow | haut débit | hoher Durchfluss | flujo alto | flusso elevato | alto fluxo | 大流量 | 高流量 | 고유량 |
 | light | lumière (lampe) | Licht | luz | luce | luz | 照明 | LED 灯 | 램프 |
 | drying | séchage | Trocknung | secado | asciugatura | secagem | 乾燥 | 烘干 | 건조 |
+| license | licence | Lizenz | licencia | licenza | licença | ライセンス | 许可证 | 라이선스 |
+| license key | clé de licence | Lizenzschlüssel | clave de licencia | chiave di licenza | chave de licença | ライセンスキー | 许可证密钥 | 라이선스 키 |
+| activate | activer | aktivieren | activar | attivare | ativar | 有効にする | 激活 | 활성화 |
+| remove (the license) | retirer | entfernen | quitar | rimuovere | remover | 解除 | 移除 | 제거 |
+| keychain | trousseau | Schlüsselbund | llavero | portachiavi | Chaves | キーチェーン | 钥匙串 | 키체인 |
 
 L / R stands for the left and the right nozzle, where a whole word does not fit.
 

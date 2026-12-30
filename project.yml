@@ -14,7 +14,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0.1"
-    CURRENT_PROJECT_VERSION: "22"
+    CURRENT_PROJECT_VERSION: "24"
     SWIFT_EMIT_LOC_STRINGS: YES
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
@@ -45,7 +45,7 @@ targets:
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [fr, en, de, es, it, pt-BR, ja, zh-Hans, ko]
         LSApplicationCategoryType: public.app-category.utilities
-        NSLocalNetworkUsageDescription: Black Bambu connects to your printer on your local network to show its state. That state never leaves your home.
+        NSLocalNetworkUsageDescription: Black Bambu connects to your printer on your local network to show its state. The app sends that state to no one.
     entitlements:
       path: App/BlackBambu.entitlements
       properties: &entitlements
@@ -63,7 +63,7 @@ targets:
         # The identifier carries the data, the keychain entries and the permissions. It comes from Config/. A debug build always has its own.
         Debug: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER).debug }
         # Example data and trials do not exist in the normal app.
-        Release: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER), EXCLUDED_SOURCE_FILE_NAMES: DemoStates.swift SlotStates.swift Trials.swift }
+        Release: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_IDENTIFIER), EXCLUDED_SOURCE_FILE_NAMES: DemoStates.swift SlotStates.swift Trials.swift LicenseTrial.swift }
   # The same app, to be installed on other Macs. Same sources and same identifier: only the signature, the packaging and the updates change.
   BlackBambuDistribution:
     type: application
@@ -80,6 +80,9 @@ targets:
         # Empty, the updates do not exist: no request, no question, no line in the settings.
         SUFeedURL: $(UPDATE_FEED_URL)
         SUPublicEDKey: $(UPDATE_PUBLIC_KEY)
+        # Empty too, the licence does not exist: no key to type, no request.
+        LicenseURL: $(LICENSE_URL)
+        LicensePublicKey: $(LICENSE_PUBLIC_KEY)
         # Nothing is asked to the website until the person says yes, then once a day at most.
         SUEnableAutomaticChecks: false
         SUScheduledCheckInterval: 86400

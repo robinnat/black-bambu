@@ -8,7 +8,8 @@ For a change, open an issue first unless it is small: it avoids work on somethin
 ## What is not accepted
 - **Anything that gets around the authorizations of Bambu Lab**: signing commands with someone else's key, passing for one of their apps, asking people to turn on "LAN Only" or "Developer Mode".
 - **A new command to the printer.** The app reads. The light is the only exception, on a click. `PrinterRequest` is a closed type for that reason.
-- **An account, a server, statistics, or a request to the internet.** The updates of the distributed app are the only one, after a yes.
+- **An account, statistics, or a request to the internet.** The app sold on the website makes two, and no other: its license key, on a click, and its updates, after a yes. An app
+  built from this repository makes none.
 - **Real data**: an access code, a serial number, an address, a print name, a camera image, or a report with any of them in it. Invent the values.
 - **Code, texts or images whose license does not allow it.** Bambu Studio is under the AGPL: a fact read there is fine, with its source, its code and its sentences are not. No logo, no image and no 3D model of Bambu Lab.
 - **An invented value on the screen.** What is not known is written "-".
@@ -83,7 +84,7 @@ written value cannot. They are gathered in `BlackBambuCore/Sources/BlackBambuCor
 | Folder, in the sandbox of the app | `Application Support/Bobine` |
 | Files | `historique.json`, `bobines.json`, `images/`, `ouverte.verrou`, `etat-<fingerprint>.json` |
 | Copies made before a new format, or of a file that cannot be read | `….avant-2.1.json`, `….avant-2.2.json`, `….avant-0.5.2.json`, `….illisible.json` |
-| Keychain | service `<identifier of the app>.code-acces`, account = serial number |
+| Keychain | service `<identifier of the app>.code-acces`, account = serial number. Service `<identifier of the app>.licence`, account `licence`, fields `cle` and `licence` |
 | Settings (`UserDefaults`) | `imprimantes`, `choisie`, `prixAuKilo`, `certificats`, `notifications`, `pushall.<fingerprint>` |
 | Alerts macOS may still be showing | `pause`, `manque` |
 

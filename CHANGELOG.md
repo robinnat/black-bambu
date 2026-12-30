@@ -4,10 +4,11 @@ What changes in the app, version by version. 1.0.0 is the first public version; 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.0.1] - 2026-12-29
+## [1.0.1] - 2026-12-31
 
 ### Added
 
+- The app from the website asks for your license key once, on up to 2 Macs, then works without the internet. "Activate" and "Remove" send our site the key and a fingerprint of the Mac, nothing about your printer.
 - The app can look for its new versions once a day. It asks you first, and nothing installs without your click.
 - Right-click the menu bar icon to check right away. You can change the setting whenever you like.
 
@@ -28,7 +29,7 @@ First public version. For the AMS and for models other than the A1 mini: based o
 - The history keeps the prints the app has seen, with their duration and filament. Enter the price of your spool to see their cost too.
 - The camera opens in the panel, in one click, for the A1 and P1 series.
 - The printer's light turns on and off from the panel.
-- No account, no server: the app talks to your printer over your local network, and your data stays on your Mac.
+- No account: the app talks to your printer over your local network and sends us nothing about it. Your spools and your history stay on your Mac.
 - The app is available in nine languages.
 - You need a Mac with Apple silicon (M1 or later) and macOS 14 or later.
 

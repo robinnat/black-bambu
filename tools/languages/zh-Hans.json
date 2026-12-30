@@ -372,9 +372,41 @@
     "Écris un poids en grammes, par exemple 640.": "请输入重量（克），例如 640。",
     "Écris un prix, par exemple 20.": "请输入价格，例如 20。",
     "Éteindre la lumière": "关闭 LED 灯",
-    "échouée": "失败"
+    "échouée": "失败",
+    "Ta clé de licence": "你的许可证密钥",
+    "Colle la clé reçue après ton achat. Une fois activée, l'app marche sans Internet.": "请粘贴购买后收到的密钥。激活后，应用无需联网即可运行。",
+    "« Activer » envoie à notre site cette clé et une empreinte de ce Mac, rien sur ton imprimante.": "点按“激活”会将此密钥和这台 Mac 的指纹发送到我们的网站，不会发送任何打印机信息。",
+    "Activer": "激活",
+    "Activation...": "正在激活...",
+    "Acheter": "购买",
+    "Retrouver ma clé": "查找我的密钥",
+    "Cherche l'e-mail reçu après ton achat : il contient ta clé, et le lien de ta page personnelle.": "请查找购买后收到的邮件：其中有你的密钥和个人页面的链接。",
+    "Licence illisible pour l'instant": "暂时无法读取许可证",
+    "Le trousseau de ce Mac ne répond pas. Déverrouille-le, ou autorise Black Bambu à le lire. Rien n'est perdu.": "这台 Mac 的钥匙串没有响应。请将其解锁，或允许 Black Bambu 读取。数据没有丢失。",
+    "Réessayer": "重试",
+    "Licence active sur ce Mac": "许可证已在这台 Mac 上激活",
+    "Black Bambu marche maintenant sans Internet. Pour changer de Mac, retire-la d'abord dans les réglages.": "Black Bambu 现在无需联网即可运行。如需更换 Mac，请先在设置中移除许可证。",
+    "Mac activés avec cette clé": "已用此密钥激活的 Mac",
+    "Licence": "许可证",
+    "Active sur ce Mac": "已在这台 Mac 上激活",
+    "Retrait en cours...": "正在移除...",
+    "Retirer": "移除",
+    "Retirer la licence de ce Mac": "从这台 Mac 移除许可证",
+    "%@ La licence est toujours active ici.": "%@许可证在这台 Mac 上仍然有效。",
+    "Sa place se libère pour un autre Mac. Black Bambu ne suit plus ton imprimante ici, mais tes bobines et ton historique restent. Il faut Internet.": "名额会留给另一台 Mac。Black Bambu 将不再在这里显示你的打印机，但你的料盘和历史记录会保留。需要联网。",
+    "Cette clé contient une faute de frappe. Copie-la en entier, puis colle-la ici.": "此密钥有输入错误。请复制完整的密钥，然后粘贴到这里。",
+    "Aucun achat ne correspond à cette clé. Si tu viens de payer, réessaie dans une minute.": "没有与此密钥对应的购买记录。如果你刚刚付款，请在一分钟后重试。",
+    "Cet achat a été remboursé ou contesté : sa clé ne s'active plus. Il en faut une nouvelle.": "这笔购买已退款或存在争议：其密钥无法再激活。你需要新的密钥。",
+    "Toutes les places de cette clé sont prises. Retire-la d'un autre Mac, dans ses réglages ou sur ta page personnelle.": "此密钥的名额已用完。请在另一台 Mac 的设置中或你的个人页面上将其移除。",
+    "Cette clé a déjà servi sur 12 Mac différents. Écris-nous : l'adresse est dans ton e-mail d'achat.": "此密钥已在 12 台不同的 Mac 上使用过。请联系我们：地址在你的购买邮件中。",
+    "Trop d'essais. Réessaie dans %lld min.": "尝试次数过多。请在 %lld 分钟后重试。",
+    "Trop d'essais. Réessaie dans quelques minutes.": "尝试次数过多。请在几分钟后重试。",
+    "Le site n'a pas compris la demande. Installe la dernière version de Black Bambu, puis réessaie.": "网站无法识别此请求。请安装最新版本的 Black Bambu，然后重试。",
+    "Le site ne répond pas. Vérifie ta connexion, ou réessaie dans quelques minutes.": "网站没有响应。请检查网络连接，或在几分钟后重试。",
+    "Ce Mac n'est pas connecté à Internet. Connecte-le, puis réessaie.": "这台 Mac 未连接到互联网。请连接后重试。",
+    "Le trousseau de ce Mac a refusé. Déverrouille-le, puis réessaie.": "这台 Mac 的钥匙串拒绝了请求。请将其解锁，然后重试。"
   },
   "InfoPlist": {
-    "NSLocalNetworkUsageDescription": "Black Bambu 会通过本地网络连接你的打印机，以显示其状态。打印机的状态不会离开你的家。"
+    "NSLocalNetworkUsageDescription": "Black Bambu 会通过本地网络连接你的打印机，以显示其状态。应用不会将打印机的状态发送给任何人。"
   }
 }

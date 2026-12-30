@@ -16,6 +16,8 @@ public enum SavedNames {
 
     /// The keychain service is the identifier of the app followed by this. The account is the serial number.
     static let accessCode = ".code-acces"
+    /// The same, for the licence of the app sold on the website: the key and the signed licence, in one entry.
+    static let license = ".licence", licenseAccount = "licence"
 
     // The settings.
     public static let printers = "imprimantes", selected = "choisie", kiloPrice = "prixAuKilo", certificates = "certificats", notifications = "notifications"

@@ -323,10 +323,10 @@ func run() {
     if wanted("printer-code") { export("printer-code", to: folder, height: home) { CodeScreen(printer: mini, height: home) } }
     if wanted("code-refused-entry") { export("code-refused-entry", to: folder, height: home) { CodeScreen(printer: mini, wasRefused: true, height: home) } }
 
-    func settings(_ name: String, _ printers: [SavedPrinter], _ height: CGFloat, kiloPrice: Double? = nil, updates: Updates? = nil) {
+    func settings(_ name: String, _ printers: [SavedPrinter], _ height: CGFloat, kiloPrice: Double? = nil, updates: Updates? = nil, hasLicense: Bool = false, startsAtEnd: Bool = false) {
         guard wanted(name) else { return }
         export(name, to: folder, height: height) {
-            SettingsScreen(printers: printers, selectedID: mini.id, status: .online, height: height, notifications: .constant(true), kiloPrice: .constant(kiloPrice), updates: updates)
+            SettingsScreen(printers: printers, selectedID: mini.id, status: .online, height: height, notifications: .constant(true), kiloPrice: .constant(kiloPrice), updates: updates, hasLicense: hasLicense, startsAtEnd: startsAtEnd)
         }
     }
     settings("settings", [mini], print)
@@ -335,6 +335,40 @@ func run() {
     // In the app given to other Macs.
     settings("settings-updates", [mini], home, updates: ExampleUpdates.make(found: nil))
     settings("settings-version-found", [mini], print, updates: ExampleUpdates.make(found: "1.0.2"))
+    settings("settings-sold", [mini], home, updates: ExampleUpdates.make(found: nil), hasLicense: true)
+    settings("settings-license", [mini], home, updates: ExampleUpdates.make(found: nil), hasLicense: true, startsAtEnd: true)
+
+    // The licence, in the app sold on the website only. The key of the example is accepted by no app that is sold.
+    // The name of the website is not in this repository: WEBSITE=<name> puts the real one on the captures.
+    let website = ProcessInfo.processInfo.environment["WEBSITE"] ?? "example.com"
+    func license(_ name: String, _ stage: LicenseScreen.Stage = .key, _ problem: LicenseProblem? = nil, key: String = "BB-0123-4567-89AB-CDEF-T65Q", isAsking: Bool = false, isHelpOpen: Bool = false) {
+        guard wanted(name) else { return }
+        export(name, to: folder, height: home) { LicenseScreen(stage: stage, problem: problem, isAsking: isAsking, height: home, website: website, example: key, isHelpOpen: isHelpOpen) }
+    }
+    license("license-empty", key: "")
+    license("license-find", key: "", isHelpOpen: true)
+    license("license-ready")
+    license("license-activating", isAsking: true)
+    license("license-typo", .key, .typo, key: "BB-0123-4567-89AB-CDEF-T65R")
+    license("license-unknown", .key, .unknown)
+    license("license-refunded", .key, .refunded)
+    license("license-full", .key, .full, isHelpOpen: true)
+    license("license-too-many-macs", .key, .tooManyMacs)
+    license("license-too-many-tries", .key, .tooManyTries(minutes: 9))
+    license("license-format", .key, .format)
+    license("license-outage", .key, .outage)
+    license("license-offline", .key, .offline)
+    license("license-keychain", .key, .keychain)
+    license("license-active", .welcome(LicensePlaces(taken: 1, total: 2)))
+    license("license-unreadable", .unreadable)
+    func page(_ name: String, _ problem: LicenseProblem? = nil, isAsking: Bool = false, isConfirming: Bool = false) {
+        guard wanted(name) else { return }
+        export(name, to: folder, height: home) { LicensePage(problem: problem, isAsking: isAsking, isConfirming: isConfirming, height: home) }
+    }
+    page("license-page")
+    page("license-remove", isConfirming: true)
+    page("license-removing", isAsking: true)
+    page("license-remove-failed", .outage)
     if wanted("printer") { export("printer", to: folder, height: home) { PrinterScreen(printer: mini, isShown: true, isOnly: true) } }
     if wanted("printer-delete") {
         export("printer-delete", to: folder, height: home) { PrinterScreen(printer: mini, isShown: true, isOnly: false, isConfirming: true) }

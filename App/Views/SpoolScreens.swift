@@ -248,6 +248,7 @@ struct SpoolKindCard: View {
 
 /// "Cancel" and "Delete", in place of the red button.
 struct RemovalChoice: View {
+    var title: LocalizedStringKey = "Supprimer"
     let onCancel: () -> Void
     let onRemove: () -> Void
 
@@ -255,7 +256,7 @@ struct RemovalChoice: View {
         HStack(spacing: 0) {
             Button(action: onCancel) { Text("Annuler").style(.body).frame(maxWidth: .infinity) }
             Rectangle().fill(Theme.line).frame(width: 1, height: 24)
-            Button(action: onRemove) { Text("Supprimer").style(.value).foregroundStyle(Theme.red).frame(maxWidth: .infinity) }
+            Button(action: onRemove) { Text(title).style(.value).foregroundStyle(Theme.red).frame(maxWidth: .infinity) }
         }
         .buttonStyle(LineButtonStyle())
     }

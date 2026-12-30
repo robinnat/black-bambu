@@ -24,14 +24,26 @@ final class IdentityTests: XCTestCase {
         for file in files { XCTAssertFalse(try text(file).contains("sygen."), file) }
     }
 
-    /// Without Config/Local.xcconfig: no Apple team, no update address, no key. The app then makes no request to any website.
+    /// Without Config/Local.xcconfig: no Apple team, no address and no key, neither for the updates nor for the licence.
+    /// The app then asks for no licence key, and makes no request to any website.
     func testTheDefaultSettingsBelongToNobody() throws {
         for file in ["Config/Base.xcconfig", "Config/Local.example.xcconfig"] {
             let lines = try text(file).components(separatedBy: "\n")
-            for name in ["DEVELOPMENT_TEAM", "UPDATE_FEED_URL", "UPDATE_PUBLIC_KEY"] { XCTAssertTrue(lines.contains(name + " ="), "\(name) in \(file)") }
+            for name in ["DEVELOPMENT_TEAM", "UPDATE_FEED_URL", "UPDATE_PUBLIC_KEY", "LICENSE_URL", "LICENSE_PUBLIC_KEY"] { XCTAssertTrue(lines.contains(name + " ="), "\(name) in \(file)") }
             for name in ["CODE_SIGN_IDENTITY", "DISTRIBUTION_SIGN_IDENTITY"] { XCTAssertTrue(lines.contains(name + " = -"), "\(name) in \(file)") }
         }
         XCTAssertTrue(try text(".gitignore").contains("Config/Local.xcconfig\n"))
+    }
+
+    /// The app everyone builds does not even have the names of these settings. The one for other Macs takes them from Config/, where they are empty.
+    func testOnlyTheDistributedAppMayAskForALicence() throws {
+        func settings(_ path: String) throws -> [String: Any] {
+            try XCTUnwrap(PropertyListSerialization.propertyList(from: Data(contentsOf: root.appendingPathComponent(path)), format: nil) as? [String: Any])
+        }
+        XCTAssertEqual(try settings("App/Info.plist").keys.filter { $0.hasPrefix("License") || $0.hasPrefix("SU") }, [])
+        let distributed = try settings("Distribution/Info.plist")
+        XCTAssertEqual(distributed["LicenseURL"] as? String, "$(LICENSE_URL)")
+        XCTAssertEqual(distributed["LicensePublicKey"] as? String, "$(LICENSE_PUBLIC_KEY)")
     }
 
     func testDebugBuildsStayApart() throws {

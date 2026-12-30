@@ -27,6 +27,7 @@ enum Trials {
 
     static func startIfAsked() -> Bool {
         #if DISTRIBUTION
+        if LicenseTrial.isAsked { LicenseTrial.start(); return true }
         if UpdateTrial.isAsked { UpdateTrial.start(); return true }
         #endif
         let options = CommandLine.arguments.dropFirst().filter { $0.hasPrefix("--") }
@@ -138,7 +139,7 @@ enum Trials {
     }
 
     /// Alerts written on the standard output, never shown on the Mac.
-    private struct Printed: AlertOutlet {
+    struct Printed: AlertOutlet {
         let start = Date()
         func askPermission() {}
         func say(_ text: String) { print(Int(Date().timeIntervalSince(start).rounded()), "s :", text) }
@@ -428,7 +429,7 @@ enum Trials {
 
     /// Black Bambu --camera: the button and the video, without a window, against tools/fake_printer.py --camera image.jpg --camera-frames 3.
     /// A window that is never shown and believes it is in front: the trial does not take the person's keyboard.
-    private final class HiddenWindow: NSWindow {
+    final class HiddenWindow: NSWindow {
         override var isKeyWindow: Bool { true }
         override var canBecomeKey: Bool { true }
     }
